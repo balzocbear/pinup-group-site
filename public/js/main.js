@@ -22,6 +22,14 @@ const socials = w => { const l = Object.keys(SOCN).filter(k => w.social && w.soc
 const S2 = x => (x && typeof x === 'object') ? x : { src: x || '', th: x || '' };
 const logo = (big) => `<span class="logo${big ? ' big' : ''}"><b>${esc(S.brand.name)}</b> <em>${esc(S.brand.sub)}</em><small>${esc(S.brand.kana)}</small></span>`;
 
+/* ---------- fenêtres (menu, photos, vidéos) : le bouton retour du téléphone les ferme ---------- */
+history.scrollRestoration = 'manual';
+let closeOv = null;
+const openOv = close => { closeOv = close; history.pushState({ ov: 1 }, ''); };
+const popOv = () => { if (!closeOv) return false; const c = closeOv; closeOv = null; c(); return true; };
+const shutOv = () => { if (popOv()) history.back(); };
+addEventListener('popstate', popOv);
+
 /* ---------- placeholders / médias ---------- */
 function media(src, w, label, kind) {
   if (src && typeof src === 'object') src = src.src;
@@ -86,7 +94,7 @@ function home() {
 
 /* ---------- PAGE CLUB ---------- */
 const TABS = ['photos', 'videos', 'promos', 'vip', 'events', 'find'];
-const flyerGrid = (w, kind) => (w[kind] || []).length ? `<div class="grid fl">${w[kind].map((f, i) => `<button class="tile" data-lb="${kind}" data-i="${i}">${media(f, w, '')}</button>`).join('')}</div>` : '';
+const flyerGrid = (w, kind) => (w[kind] || []).length ? `<div class="grid fl">${w[kind].map((f, i) => `<button class="tile" data-lb="${kind}" data-i="${i}" aria-label="${esc(w.name)} · ${U().tabs[kind]} ${i + 1}">${media(f, w, '')}</button>`).join('')}</div>` : '';
 function world(w, tab) {
   document.body.dataset.view = 'world';
   document.documentElement.style.setProperty('--a', w.c1);
@@ -120,8 +128,8 @@ function world(w, tab) {
   </section>
   <nav class="tabs" role="tablist">${TABS.map(k => `<button role="tab" class="tab${k === 'vip' ? ' tvip wow' : ''}" data-tab="${k}" aria-selected="${k === tab}">${k === 'vip' ? '<span class="crown">♛</span> ' : ''}${u.tabs[k]}</button>`).join('')}<span class="uline"></span></nav>
   <section class="panels">
-    <div class="pnl" data-p="photos"><div class="grid">${w.photos.map((p, i) => `<button class="tile" data-lb="photos" data-i="${i}">${media(S2(p).th, w, u.placeholderPhoto)}</button>`).join('')}</div></div>
-    <div class="pnl" data-p="videos"><div class="grid v">${w.videos.map((p, i) => `<button class="tile" data-lb="videos" data-i="${i}">${S2(p).src ? `<img src="${esc(S2(p).th)}" alt="" loading="lazy">` : media('', w, u.placeholderVideo)}<span class="play">▶</span></button>`).join('')}</div></div>
+    <div class="pnl" data-p="photos"><div class="grid">${w.photos.map((p, i) => `<button class="tile" data-lb="photos" data-i="${i}" aria-label="${esc(w.name)} · ${u.tabs.photos} ${i + 1}">${media(S2(p).th, w, u.placeholderPhoto)}</button>`).join('')}</div></div>
+    <div class="pnl" data-p="videos"><div class="grid v">${w.videos.map((p, i) => `<button class="tile" data-lb="videos" data-i="${i}" aria-label="${esc(w.name)} · ${u.tabs.videos} ${i + 1}">${S2(p).src ? `<img src="${esc(S2(p).th)}" alt="" loading="lazy">` : media('', w, u.placeholderVideo)}<span class="play">▶</span></button>`).join('')}</div></div>
     <div class="pnl" data-p="promos">${w.hh ? `<div class="hhcard"><span>${u.hh}</span><b>${esc(w.hh)}</b></div>` : ''}${flyerGrid(w, 'promos') || (w.hh ? '' : `<div class="box soon"><p>${u.soon}</p>${socials(w)}</div>`)}</div>
     <div class="pnl" data-p="events">${flyerGrid(w, 'events') || `<div class="box soon"><p>${u.soon}</p>${socials(w)}</div>`}</div>
     <div class="pnl" data-p="vip"><div class="vipzone">
@@ -162,26 +170,27 @@ function world(w, tab) {
   addEventListener('resize', () => { const b = tabs.find(b => b.getAttribute('aria-selected') === 'true'); if (b) { ul.style.width = b.offsetWidth + 'px'; ul.style.transform = `translateX(${b.offsetLeft}px)`; } }, { passive: true });
   $$('.mb').forEach(b => b.addEventListener('click', () => { Sound.sfx(b.dataset.mb === 'vip' ? 'vip' : 'click'); sel(b.dataset.mb, true); }));
   const menu = $('#menu');
-  $('#burg').onclick = () => { menu.hidden = false; Sound.sfx('open'); };
-  $('.menu-x').onclick = () => { menu.hidden = true; Sound.sfx('close'); };
-  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); menu.hidden = true; Sound.sfx('click'); sel(a.dataset.go, true); }));
+  $('#burg').onclick = () => { menu.hidden = false; openOv(() => { menu.hidden = true; }); Sound.sfx('open'); };
+  $$('a[href^="#"]:not([data-go])', menu).forEach(a => a.addEventListener('click', e => { e.preventDefault(); popOv(); location.replace(a.getAttribute('href')); }));
+  $('.menu-x').onclick = () => { shutOv(); Sound.sfx('close'); };
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); shutOv(); Sound.sfx('click'); sel(a.dataset.go, true); }));
   $$('.tile').forEach(b => b.addEventListener('click', () => openLB(w, b.dataset.lb, +b.dataset.i)));
   window.scrollTo(0, 0);
 }
 
 /* ---------- LIGHTBOX ---------- */
 const lb = $('#lb'); let lbS = null;
-function openLB(w, kind, i) { lbS = { w, kind, i }; drawLB(); lb.hidden = false; Sound.sfx('open'); }
+function openLB(w, kind, i) { lbS = { w, kind, i }; drawLB(); lb.hidden = false; Sound.hush(kind === 'videos'); openOv(() => { lb.hidden = true; $('.lb-c', lb).innerHTML = ''; Sound.hush(false); }); Sound.sfx('open'); }
 function drawLB() { const { w, kind, i } = lbS, list = w[kind], u = U();
   $('.lb-c', lb).innerHTML = kind === 'videos' && S2(list[i]).src ? `<video src="${esc(S2(list[i]).src)}" poster="${esc(S2(list[i]).th)}" playsinline controls autoplay loop></video>` : media(S2(list[i]).src, w, `${kind === 'photos' ? u.placeholderPhoto : u.placeholderVideo} · ${i + 1}/${list.length}`, kind === 'videos' ? 'video' : 'img'); }
 function stepLB(d) { if (!lbS) return; const n = lbS.w[lbS.kind].length; lbS.i = (lbS.i + d + n) % n; drawLB(); Sound.sfx('swipe'); }
-$('.lb-x', lb).onclick = () => { lb.hidden = true; $('.lb-c', lb).innerHTML = ''; Sound.sfx('close'); };
+$('.lb-x', lb).onclick = () => { shutOv(); Sound.sfx('close'); };
 $('.lb-p', lb).onclick = () => stepLB(-1); $('.lb-n', lb).onclick = () => stepLB(1);
 let tx = 0; lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) stepLB(d < 0 ? 1 : -1); });
 addEventListener('keydown', e => {
-  if (!lb.hidden) { if (e.key === 'Escape') { lb.hidden = true; $('.lb-c', lb).innerHTML = ''; } if (e.key === 'ArrowRight') stepLB(1); if (e.key === 'ArrowLeft') stepLB(-1); }
-  if (e.key === 'Escape') { $('#vip').hidden = true; const m = $('#menu'); if (m) m.hidden = true; }
+  if (!lb.hidden) { if (e.key === 'ArrowRight') stepLB(1); if (e.key === 'ArrowLeft') stepLB(-1); }
+  if (e.key === 'Escape') { $('#vip').hidden = true; shutOv(); }
 });
 
 /* ---------- VIP : fenêtre LINE du VIP manager ---------- */
@@ -225,10 +234,10 @@ function intro() {
     v.loop = false; try { v.currentTime = 0; } catch (e) {} const pr = v.play(); if (pr) pr.catch(() => {});
     t0 = performance.now();
     tick = setInterval(() => {
-      const clock = (performance.now() - t0) / 1000, t = (!v.paused && v.currentTime > 0) ? v.currentTime : clock;
+      const clock = (performance.now() - t0) / 1000, t = v.currentTime > 0 ? v.currentTime : Math.max(0, clock - 4); // le nom suit la vidéo ; horloge seulement si elle ne démarre pas
       const k = Math.min(W.length - 1, Math.floor(t / step));
       if (k !== cur) { cur = k; names.forEach((n, i) => n.classList.toggle('on', i === k)); el.style.setProperty('--a', W[k].c1); Sound.sfx('swipe'); }
-      if (t >= total - .15 || v.ended || clock > total + 3) { clearInterval(tick); show(2); t2 = setTimeout(done, reduce ? 500 : 1800); }
+      if (t >= total - .15 || v.ended || clock > total + 8) { clearInterval(tick); show(2); t2 = setTimeout(done, reduce ? 500 : 1800); }
     }, 80);
   };
   $('#iskip', el).onclick = done;
@@ -245,13 +254,13 @@ snd.onclick = () => { Sound.toggle(); syncSnd(); };
   requestAnimationFrame(eqLoop);
 })();
 const langSel = $('#lang'); langSel.value = lang;
-langSel.onchange = () => { lang = langSel.value; store.set('lang', lang); applyLang(); route(); };
+langSel.onchange = () => { shutOv(); lang = langSel.value; store.set('lang', lang); applyLang(); route(); };
 function applyLang() { document.documentElement.lang = lang; $$('[data-t]').forEach(e => { const v = U()[e.dataset.t]; if (v) e.textContent = v; }); }
 
 /* ---------- ROUTE (#pinup, #xs, #chick, #aura, #eden, #find-pinup…) ---------- */
 function route() {
   const h = location.hash.slice(1);
-  const m = h.match(/^(?:(find|vip|photos|videos|promos|events|reviews)-)?([a-z]+)$/);
+  const m = h.match(/^(?:(find|vip|photos|videos|promos|events)-)?([a-z]+)$/);
   const w = m && W.find(x => x.slug === m[2]);
   if (w) world(w, m[1] || 'photos'); else home();
   Sound.track(w ? 'assets/audio/' + w.slug + '.mp3' : SITE.intro.music);

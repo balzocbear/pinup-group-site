@@ -13,7 +13,7 @@ window.Sound = (() => {
     master.connect(an); an.connect(ctx.destination);
     const src = window.SITE && SITE.intro && SITE.intro.music;
     if (src) {
-      file = new Audio(); file.loop = true; file.preload = 'auto';
+      file = new Audio(); file.loop = true; file.preload = 'none';
       file.oncanplay = () => { fileOk = true; };
       file.onerror = () => { fileOk = false; file = null; };
       file.src = src;
@@ -79,11 +79,16 @@ window.Sound = (() => {
   let want = null;
   function track(src) {
     if (!src || src === want) return; want = src; init();
-    if (!file) { file = new Audio(); file.loop = true; file.preload = 'auto'; file.onerror = () => { fileOk = false; }; }
+    if (!file) { file = new Audio(); file.loop = true; file.preload = 'none'; file.onerror = () => { fileOk = false; }; }
     fileOk = true; file.src = src;
     if (on) { clearInterval(timer); timer = null;
       if (!fileNode) { fileNode = ctx.createMediaElementSource(file); fileNode.connect(master); }
       file.play().catch(() => {}); }
   }
-  return { start, stop, sfx, track, toggle: () => (on ? stop() : start(), on), isOn: () => on, levels, blip };
+  /* Coupe la musique pendant une vidéo qui a son propre son. */
+  function hush(h) { if (!ctx || !on) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(h ? 0 : .55, t + .3); }
+  /* Téléphone verrouillé ou autre onglet : la musique s'arrête, puis reprend au retour. */
+  document.addEventListener('visibilitychange', () => { if (!ctx || !on) return;
+    if (document.hidden) { if (file) file.pause(); ctx.suspend(); } else { ctx.resume(); if (file && fileOk) file.play().catch(() => {}); } });
+  return { hush, start, stop, sfx, track, toggle: () => (on ? stop() : start(), on), isOn: () => on, levels, blip };
 })();

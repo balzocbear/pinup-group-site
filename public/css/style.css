@@ -410,3 +410,29 @@ body{font-family:'Montserrat',var(--body)}
 .pan-logo{position:absolute;top:84px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--m2,var(--a));border:3px solid #fff;box-shadow:0 6px 18px #0008,0 0 18px var(--m2,var(--a));z-index:3}
 .pan-logo img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
 @media (max-width:820px){.pan-logo{top:50%;left:auto;right:16px;transform:translateY(-50%);width:48px;height:48px}.pan.open .pan-logo{top:12px;transform:none}}
+
+/* ===== review 20/12 ===== */
+/* flyers et vidéos : centrés, flyers plus grands sur ordinateur, plus de bandes noires */
+.grid.fl{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px}
+.grid.fl .tile{flex:0 1 390px}
+.grid.v{display:flex;flex-wrap:wrap;justify-content:center}
+.grid.v .tile{flex:0 0 calc((100% - 20px)/3);max-width:340px}
+.lb-c>video{aspect-ratio:auto}
+/* menu : le haut reste visible quand l'écran est bas */
+.menu{justify-content:flex-start}
+.menu>.menu-logo{margin-top:auto}
+.menu>.back{margin-bottom:auto}
+@media (min-width:821px) and (max-height:900px){.menu{gap:16px;padding:40px 20px}.menu nav a{font-size:36px}.menu-logo{font-size:44px}}
+@media (max-width:820px){
+  .grid.v .tile{flex-basis:calc((100% - 10px)/2)}
+  /* retour « tous les clubs » plus caché par la langue et le son */
+  body[data-view=world] #snd b{display:none}
+  .wbar{padding-right:126px;gap:10px}
+  .wbar .back{white-space:nowrap;letter-spacing:.08em}
+  /* réseaux et happy hour plus cachés par la barre du bas */
+  .hero-l{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .scroll-i{display:none}
+  /* mention démo sous les clubs, plus par-dessus Eden */
+  .acc{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .demo-note{left:0;right:0;text-align:center;bottom:calc(5px + env(safe-area-inset-bottom))}
+}

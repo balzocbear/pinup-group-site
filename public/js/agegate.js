@@ -17,7 +17,7 @@
   g.innerHTML = '<div class="ag-box"><span class="ag-20">20+</span>'
     + '<h2>20+ ADULTS ONLY · PRIVATE VENUE INFORMATION</h2>'
     + '<h3 lang="th">สำหรับผู้มีอายุ 20 ปีขึ้นไปเท่านั้น · ข้อมูลสถานที่ส่วนตัว</h3>'
-    + '<p>This website is an independent private information page published solely by ' + b + ' (Soi 6, Pattaya, Thailand) for adults aged 20 and over. Information shown here is for general venue reference only and does not constitute online sale, delivery, or solicitation of alcoholic beverages. We strictly comply with the laws of the Kingdom of Thailand and do not promote, facilitate, or condone drugs or narcotics of any kind.</p>'
+    + '<p>This website is an independent private information page published solely by ' + b + ' (Walking Street, Pattaya, Thailand) for adults aged 20 and over. Information shown here is for general venue reference only and does not constitute online sale, delivery, or solicitation of alcoholic beverages. We strictly comply with the laws of the Kingdom of Thailand and do not promote, facilitate, or condone drugs or narcotics of any kind.</p>'
     + '<p lang="th">เว็บไซต์นี้เป็นหน้าข้อมูลส่วนตัวที่จัดทำและรับผิดชอบโดย ' + b + ' แต่เพียงผู้เดียว สำหรับผู้มีอายุ 20 ปีบริบูรณ์ขึ้นไปเท่านั้น ไม่มีการจำหน่ายหรือจัดส่งเครื่องดื่มแอลกอฮอล์ออนไลน์ ไม่สนับสนุนยาเสพติดทุกชนิด และปฏิบัติตามกฎหมายแห่งราชอาณาจักรไทยอย่างเคร่งครัด</p>'
     + '<button class="ag-go" type="button">I AM 20+ &amp; AGREE — ENTER SITE →</button>'
     + '<a class="ag-out" href="https://google.com" rel="noopener">Leave</a></div>';
