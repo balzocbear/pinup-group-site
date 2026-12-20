@@ -174,6 +174,7 @@ function world(w, tab) {
   $('.menu-x').onclick = () => { shutOv(); Sound.sfx('close'); };
   $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); shutOv(); Sound.sfx('click'); sel(a.dataset.go, true); }));
   $$('.tile').forEach(b => b.addEventListener('click', () => openLB(w, b.dataset.lb, +b.dataset.i)));
+  if (w.slug === 'aura' && window.AuraFx) AuraFx.mount(w, openOv, shutOv);
   window.scrollTo(0, 0);
 }
 

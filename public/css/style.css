@@ -436,3 +436,24 @@ body{font-family:'Montserrat',var(--body)}
   .acc{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
   .demo-note{left:0;right:0;text-align:center;bottom:calc(5px + env(safe-area-inset-bottom))}
 }
+
+/* ---------- AURA : bouton néon + fenêtre façade en relief (Android : pas de flou ni de grosse lueur) ---------- */
+.aura-enter{align-self:flex-start;margin-top:22px;padding:11px 26px;border:1.5px solid #2fd8ff;border-radius:40px;background:#05061acc;color:#d8f7ff;font:800 13px 'Orbitron',var(--ui);letter-spacing:.28em;text-transform:uppercase;box-shadow:0 0 8px #2fd8ff66,inset 0 0 6px #ff3ec855;text-shadow:0 0 5px #2fd8ff;animation:auraBuzz 5.5s steps(1) infinite;-webkit-tap-highlight-color:transparent}
+.aura-enter span{display:inline-block;animation:auraBuzzT 5.5s steps(1) infinite}
+.aura-enter:active{transform:scale(.97)}
+@keyframes auraBuzz{0%,100%{opacity:1;border-color:#2fd8ff}62%{opacity:.55;border-color:#ff3ec8}63%{opacity:1}65%{opacity:.4}66%{opacity:1;border-color:#2fd8ff}88%{opacity:.75}89%{opacity:1}}
+@keyframes auraBuzzT{0%,100%{color:#d8f7ff}62%{color:#ff9fe3}66%{color:#d8f7ff}}
+body.aura-lock{overflow:hidden}
+.auram{position:fixed;inset:0;z-index:88;background:#05040a;overflow:hidden;perspective:1100px;touch-action:none;user-select:none;-webkit-user-select:none}
+.auram[hidden]{display:none}
+.auram.in{animation:auraIn .45s ease-out}
+@keyframes auraIn{from{opacity:0}to{opacity:1}}
+.aura-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.aura-l{position:absolute;inset:0;will-change:transform}
+.aura-l img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.al1{opacity:.7;transition:opacity .6s}
+.al1.lit{opacity:1}
+.al3 .aura-pl{left:28%;top:30.14%;width:46.5%;height:58.13%}
+.al3 .aura-nn{left:33.5%;top:28.74%;width:35.6%;height:58.8%;opacity:.1}
+.aura-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff50;background:#000a;color:#fff;font-size:18px}
+.aura-hint{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));z-index:2;margin:0;text-align:center;font:700 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:#ffffff80;pointer-events:none}
