@@ -444,16 +444,19 @@ body{font-family:'Montserrat',var(--body)}
 @keyframes auraBuzz{0%,100%{opacity:1;border-color:#2fd8ff}62%{opacity:.55;border-color:#ff3ec8}63%{opacity:1}65%{opacity:.4}66%{opacity:1;border-color:#2fd8ff}88%{opacity:.75}89%{opacity:1}}
 @keyframes auraBuzzT{0%,100%{color:#d8f7ff}62%{color:#ff9fe3}66%{color:#d8f7ff}}
 body.aura-lock{overflow:hidden}
-.auram{position:fixed;inset:0;z-index:88;background:#05040a;overflow:hidden;perspective:1100px;touch-action:none;user-select:none;-webkit-user-select:none}
+.auram{position:fixed;inset:0;z-index:88;background:#05040a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .auram[hidden]{display:none}
 .auram.in{animation:auraIn .45s ease-out}
 @keyframes auraIn{from{opacity:0}to{opacity:1}}
-.aura-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-style:preserve-3d}
-.aura-l{position:absolute;inset:0;will-change:transform}
-.aura-l img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.al1{opacity:.7;transition:opacity .6s}
-.al1.lit{opacity:1}
-.al3 .aura-pl{left:28%;top:30.14%;width:46.5%;height:58.13%}
-.al3 .aura-nn{left:33.5%;top:28.74%;width:35.6%;height:58.8%;opacity:.1}
+.aura-stage{position:absolute;overflow:hidden}
+.aura-zoom{position:absolute;inset:0;transform-origin:48% 59%;animation:auraZoom 16s ease-in-out infinite alternate}
+@keyframes auraZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.aura-zoom img{position:absolute;display:block;pointer-events:none}
+.aura-base{inset:0;width:100%;height:100%}
+.aura-dim{position:absolute;inset:0;background:#000;opacity:.5;transition:opacity .9s ease-out}
+.auram.lit .aura-dim{opacity:0}
+.aura-sign{position:absolute;inset:0;opacity:0}
+.auram.lit .aura-glow{animation:auraGlow 3.2s ease-in-out infinite alternate}
+@keyframes auraGlow{from{opacity:.75}to{opacity:1}}
 .aura-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff50;background:#000a;color:#fff;font-size:18px}
-.aura-hint{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));z-index:2;margin:0;text-align:center;font:700 11px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:#ffffff80;pointer-events:none}
+.aura-hint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));z-index:2;margin:0;text-align:center;font:700 11px var(--ui);letter-spacing:.25em;text-transform:uppercase;color:#ffffff80;pointer-events:none}
