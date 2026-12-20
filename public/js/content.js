@@ -107,7 +107,7 @@ window.SITE = {
 
     { slug:'aura', line:'https://line.me/R/ti/p/@773paddf', lineQr:'assets/aura/line-qr.svg', num:'04', name:'AURA', kana:'', kanji:'', font:"'Orbitron', sans-serif",
       c1:'#2fd8ff', c2:'#ff3ec8', c3:'#8a4dff', bg:'#05061a',
-      hours:'20:30 – 04:00', hh:'95 ฿',
+      hours:'20:30 – 04:00', hh:'',
       egerie:{ img:'assets/aura/photos/04.webp', video:'assets/aura/clip.mp4', name:'', kanaName:'' },
       photos:[{src:'assets/aura/photos/01.webp',th:'assets/aura/photos/01-s.webp'},{src:'assets/aura/photos/02.webp',th:'assets/aura/photos/02-s.webp'},{src:'assets/aura/photos/03.webp',th:'assets/aura/photos/03-s.webp'},{src:'assets/aura/photos/04.webp',th:'assets/aura/photos/04-s.webp'},{src:'assets/aura/photos/05.webp',th:'assets/aura/photos/05-s.webp'},{src:'assets/aura/photos/06.webp',th:'assets/aura/photos/06-s.webp'},{src:'assets/aura/photos/07.webp',th:'assets/aura/photos/07-s.webp'},{src:'assets/aura/photos/08.webp',th:'assets/aura/photos/08-s.webp'},{src:'assets/aura/photos/09.webp',th:'assets/aura/photos/09-s.webp'},{src:'assets/aura/photos/10.webp',th:'assets/aura/photos/10-s.webp'},{src:'assets/aura/photos/11.webp',th:'assets/aura/photos/11-s.webp'},{src:'assets/aura/photos/12.webp',th:'assets/aura/photos/12-s.webp'},{src:'assets/aura/photos/13.webp',th:'assets/aura/photos/13-s.webp'},{src:'assets/aura/photos/14.webp',th:'assets/aura/photos/14-s.webp'},{src:'assets/aura/photos/15.webp',th:'assets/aura/photos/15-s.webp'},{src:'assets/aura/photos/16.webp',th:'assets/aura/photos/16-s.webp'},{src:'assets/aura/photos/17.webp',th:'assets/aura/photos/17-s.webp'},{src:'assets/aura/photos/18.webp',th:'assets/aura/photos/18-s.webp'}],
       videos:[{src:'assets/aura/videos/video-01.mp4',th:'assets/aura/videos/video-01.webp'},{src:'assets/aura/videos/video-02.mp4',th:'assets/aura/videos/video-02.webp'},{src:'assets/aura/videos/video-03.mp4',th:'assets/aura/videos/video-03.webp'}],
@@ -124,7 +124,7 @@ window.SITE = {
 
     { slug:'eden', num:'05', name:'EDEN', kana:'', kanji:'', font:"'Cormorant Garamond', serif",
       c1:'#d4af37', c2:'#3ddc97', c3:'#0e5c45', bg:'#03120d',
-      hours:'20:30 – 04:00', hh:'80 ฿ · 20:30 – 21:30',
+      hours:'20:30 – 03:30', hh:'80 ฿ · 20:30 – 21:30',
       egerie:{ img:'assets/eden/photos/08.webp', video:'assets/eden/clip.mp4', name:'', kanaName:'' },
       photos:[{src:'assets/eden/photos/01.webp',th:'assets/eden/photos/01-s.webp'},{src:'assets/eden/photos/02.webp',th:'assets/eden/photos/02-s.webp'},{src:'assets/eden/photos/03.webp',th:'assets/eden/photos/03-s.webp'},{src:'assets/eden/photos/04.webp',th:'assets/eden/photos/04-s.webp'},{src:'assets/eden/photos/05.webp',th:'assets/eden/photos/05-s.webp'},{src:'assets/eden/photos/06.webp',th:'assets/eden/photos/06-s.webp'},{src:'assets/eden/photos/07.webp',th:'assets/eden/photos/07-s.webp'},{src:'assets/eden/photos/08.webp',th:'assets/eden/photos/08-s.webp'},{src:'assets/eden/photos/09.webp',th:'assets/eden/photos/09-s.webp'},{src:'assets/eden/photos/10.webp',th:'assets/eden/photos/10-s.webp'},{src:'assets/eden/photos/11.webp',th:'assets/eden/photos/11-s.webp'}],
       videos:[{src:'assets/eden/videos/video-01.mp4',th:'assets/eden/videos/video-01.webp'}],
