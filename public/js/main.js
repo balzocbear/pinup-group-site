@@ -208,6 +208,7 @@ function intro() {
     <div class="i-shade"></div>
     <div class="i-s s1 on">
       ${logo(true)}
+      <p class="i-five">${esc(S.brand.tagline)}</p>
       <p class="i-place">${esc(S.brand.place)}</p>
       <div class="i-enter"><i></i><button id="ienter">${u.enter}</button><i></i></div>
     </div>

@@ -1,11 +1,11 @@
 /* ============================================================
-   PIN UP GROUP · DEMO — tout le contenu du site est ici.
+   PREMIUM NIGHTLIFE EXPERIENCE · DEMO — tout le contenu du site est ici.
    Changer de client = changer ce fichier + le dossier assets/.
    Médias : mettre le chemin dans egerie.img / egerie.video / photos / videos.
    Tant qu'un champ est vide, le site affiche un placeholder propre.
    ============================================================ */
 window.SITE = {
-  brand: { name: 'PIN UP', sub: 'GROUP', kana: '', place: 'Walking Street · Pattaya' },
+  brand: { name: 'Premium Nightlife', sub: 'Experience', tagline: '5 clubs', kana: '', place: 'Walking Street · Pattaya' },
   intro: { video:'assets/intro/intro.mp4', poster:'assets/intro/intro.webp', step:2 /* secondes par gogo dans intro.mp4 */, glitch: 'AFTER DARK', music: 'assets/audio/intro.mp3' /* vide ou absent = synthé intégré */ },
   vipContact: '' /* vide = Instagram du club */,
 
