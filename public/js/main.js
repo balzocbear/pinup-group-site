@@ -67,8 +67,7 @@ function home() {
       </div>
     </div>`).join('')}
   </main>
-  <div class="cur" id="cur">${u.enter}</div>
-  <p class="demo-note">${u.demo}</p>`;
+  <div class="cur" id="cur">${u.enter}</div>`;
   const acc = $('#acc'), pans = $$('.pan', acc);
   const touch = matchMedia('(hover: none)').matches;
   pans.forEach(p => {
@@ -143,7 +142,7 @@ function world(w, tab) {
       ${socials(w)}</div></div>
   </section>
   <section class="switch"><h3>${u.switch}</h3><div class="sw">${others.map(o => `<a href="#${o.slug}" style="${vars(o)}">${esc(o.name)}<small>${o.kana}</small></a>`).join('')}</div></section>
-  <footer class="foot">${logo()}${socials(w)}<p>${esc(S.brand.place)}</p><p class="demo">${u.demo}</p></footer>
+  <footer class="foot">${logo()}${socials(w)}<p>${esc(S.brand.place)}</p></footer>
   <nav class="mbar" aria-label="Menu">${['photos','videos','vip','promos','events'].map(k => `<button class="mb${k === 'vip' ? ' mbvip' : ''}" data-mb="${k}"><span class="mb-i">${k === 'vip' && w.logoWhite ? `<img src="${esc(w.logoWhite)}" alt="${esc(w.name)}">` : {photos:'▣',videos:'▶',vip:'♛',promos:'%',events:'✦'}[k]}</span><span class="mb-t">${u.tabs[k]}</span></button>`).join('')}</nav>
   <div class="menu" id="menu" hidden>
     <button class="menu-x" aria-label="Close">✕</button>
